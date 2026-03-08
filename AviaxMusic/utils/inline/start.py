@@ -20,24 +20,31 @@ def private_panel(_):
     buttons = [
         [
             InlineKeyboardButton(
-                text=_["S_B_3"],
+                text=_["S_B_3"],  # Add me in a group
                 url=f"https://t.me/{app.username}?startgroup=true",
             )
         ],
-        [InlineKeyboardButton(text=_["S_B_4"], callback_data="settings_back_helper")],
         [
             InlineKeyboardButton(
-                text="𝖠𝖯𝖨 𝖢𝗈𝗇𝗌𝗈𝗅𝖾",
-                callback_data="api_console"
+                text=_["S_B_4"],  # Help & command
+                callback_data="settings_back_helper"
             )
         ],
         [
-            InlineKeyboardButton(text=_["S_B_5"], user_id=config.OWNER_ID),
-            InlineKeyboardButton(text=_["S_B_2"], url=config.SUPPORT_GROUP),
+            InlineKeyboardButton(
+                text=_["S_B_2"],  # Support group
+                url=config.SUPPORT_GROUP
+            ),
+            InlineKeyboardButton(
+                text=_["S_B_6"],  # Support channel
+                url=config.SUPPORT_CHANNEL
+            )
         ],
         [
-            InlineKeyboardButton(text=_["S_B_6"], url=config.SUPPORT_CHANNEL),
-            InlineKeyboardButton(text=_["S_B_7"], url=config.UPSTREAM_REPO),
+            InlineKeyboardButton(
+                text=_["S_B_5"],  # Owner
+                user_id=config.OWNER_ID
+            )
         ],
     ]
     return buttons
