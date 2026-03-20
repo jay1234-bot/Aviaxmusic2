@@ -29,7 +29,6 @@ from AviaxMusic.utils.inline import help_pannel, private_panel, start_panel
 from config import BANNED_USERS
 from strings import get_string
 
-
 @app.on_message(filters.command(["start"]) & filters.private & ~BANNED_USERS)
 @LanguageStart
 async def start_pm(client, message: Message, _):
@@ -81,12 +80,10 @@ async def start_pm(client, message: Message, _):
             )
 
             key = InlineKeyboardMarkup(
-                [
-                    [
-                        InlineKeyboardButton(text=_["S_B_8"], url=link),
-                        InlineKeyboardButton(text=_["S_B_9"], url=config.SUPPORT_GROUP),
-                    ]
-                ]
+                [[
+                    InlineKeyboardButton(text=_["S_B_8"], url=link),
+                    InlineKeyboardButton(text=_["S_B_9"], url=config.SUPPORT_GROUP),
+                ]]
             )
 
             await m.delete()
@@ -98,6 +95,37 @@ async def start_pm(client, message: Message, _):
             )
             return
 
+    # 🔥 DING DONG ANIMATION (ADDED)
+    starting_msg = await message.reply_text("**__ᴅɪηɢ ᴅᴏηɢ.🥀__**")
+
+    # Ding Dong
+    for i in range(1, 6):
+        await asyncio.sleep(0.2)
+        try:
+            await starting_msg.edit_text(f"**__ᴅɪηɢ ᴅᴏηɢ{'.'*i}🥀__**")
+        except:
+            pass
+
+    # Starting
+    for i in range(1, 6):
+        await asyncio.sleep(0.2)
+        try:
+            await starting_msg.edit_text(f"**__sᴛᴧʀᴛɪηɢ{'.'*i}❤️‍🔥__**")
+        except:
+            pass
+
+    # Bot Started
+    for i in range(1, 6):
+        await asyncio.sleep(0.2)
+        try:
+            await starting_msg.edit_text(f"**__ʙσᴛ sᴛᴧʀᴛєᴅ{'.'*i}💤__**")
+        except:
+            pass
+
+    await asyncio.sleep(0.3)
+    await starting_msg.delete()
+
+    # ORIGINAL CODE (UNCHANGED)
     out = private_panel(_)
     UP, CPU, RAM, DISK = await bot_sys_stats()
 
@@ -123,6 +151,27 @@ async def start_pm(client, message: Message, _):
                 f"<b>Username:</b> @{message.from_user.username}"
             ),
         )
+
+
+
+@app.on_message(filters.command(["start"]) & filters.private & ~BANNED_USERS)
+@LanguageStart
+async def start_pm(client, message: Message, _):
+    await add_served_user(message.from_user.id)
+
+    if len(message.text.split()) > 1:
+        name = message.text.split(None, 1)[1]
+
+        if name.startswith("help"):
+            keyboard = help_pannel(_)
+            return await message.reply_photo(
+                photo=config.START_IMG_URL,
+                caption=_["help_1"].format(config.SUPPORT_GROUP),
+                protect_content=True,
+                reply_markup=keyboard,
+            )
+
+        if name.startswith("sud"):
 
 
 @app.on_message(filters.command(["start"]) & filters.group & ~BANNED_USERS)
